@@ -528,10 +528,6 @@
   },
   "remediationPolicy": {
     "providerDefaults": {
-      "greptile": {
-        "autoApplyMaxTier": "medium",
-        "dryRunOnlyByDefault": true
-      },
       "codex": {
         "autoApplyMaxTier": "medium",
         "dryRunOnlyByDefault": true

@@ -13,25 +13,6 @@
       "backupHash": "5d9fc88f6936a6a7"
     },
     {
-      "path": ".greptile/config.json",
-      "action": "modified",
-      "backupHash": "b885a531c05ee4f0"
-    },
-    {
-      "path": ".greptile/rules.md",
-      "action": "modified",
-      "backupHash": "be68af0876c999cb"
-    },
-    {
-      "path": ".greptile/files.json",
-      "action": "modified",
-      "backupHash": "a7e59c07d8b2b7e3"
-    },
-    {
-      "path": ".github/workflows/greptile-review.yml",
-      "action": "created"
-    },
-    {
       "path": ".github/workflows/pr-pipeline.yml",
       "action": "modified",
       "backupHash": "e45cc7ad4955fa1d"
