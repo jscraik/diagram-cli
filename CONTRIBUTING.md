@@ -10,12 +10,6 @@
 - [Required tooling baseline](#required-tooling-baseline)
 - [Repo-local verification wrapper](#repo-local-verification-wrapper)
 - [Repo-local harness wrapper](#repo-local-harness-wrapper)
-- [Legacy Greptile setup baseline](#legacy-greptile-setup-baseline)
-- [Greptile config hierarchy](#greptile-config-hierarchy)
-- [Greptile merge logic for multi-scope pull requests](#greptile-merge-logic-for-multi-scope-pull-requests)
-- [Greptile confidence score policy](#greptile-confidence-score-policy)
-- [Greptile strictness policy](#greptile-strictness-policy)
-- [Greptile training and feedback loop](#greptile-training-and-feedback-loop)
 - [Recommended security scanner baseline](#recommended-security-scanner-baseline)
 - [Review artifacts requirement](#review-artifacts-requirement)
 - [Credential-safe evidence snippets](#credential-safe-evidence-snippets)
@@ -27,8 +21,7 @@
 - No direct push to `main`.
 - Pull request required for every merge.
 - Required checks must pass before merge.
-- Greptile + Codex review artifacts are required before merge.
-- Greptile must be configured correctly using the `check-pr` or `greploop` skill with all required Greptile files present.
+- Record an independent Codex review before merging.
 - The coding agent must not approve its own PR; review must be independent.
 - Merge only after all gates pass.
 - Delete branch/worktree after merge.
@@ -126,57 +119,6 @@ Recommended policy:
   - `bash scripts/harness-cli.sh <command>`
   - `npm exec harness -- <command>`
 
-	## Legacy Greptile setup baseline
-
-	- Greptile must be configured correctly before relying on Greptile review gates.
-	- `harness init` scaffolds the legacy Greptile bridge files and workflow into harness-managed repositories.
-- Required repo-local files:
-  - `.greptile/config.json`
-  - `.greptile/rules.md`
-  - `.greptile/files.json`
-- Required bridge workflow:
-  - `.github/workflows/greptile-review.yml`
-- Verify setup with:
-  - `harness verify-greptile`
-  - `harness verify-greptile --token $GITHUB_TOKEN --owner <owner> --repo <repo>`
-- Trigger or refresh a review with:
-  - `harness request-greptile-review --owner <owner> --repo <repo> --pr <number>`
-
-## Greptile config hierarchy
-
-1. Org-enforced dashboard rules.
-2. Directory-scoped `.greptile/` folders.
-3. Legacy `greptile.json` (ignored when `.greptile/` exists in the same directory).
-4. Dashboard defaults.
-
-## Greptile merge logic for multi-scope pull requests
-
-- strictness: most restrictive scope wins.
-- `fileChangeLimit`: lowest value wins.
-- comment types: union all requested types.
-- booleans: enabled if any scope enables them.
-
-## Greptile confidence score policy
-
-- `5/5`: merge-ready.
-- `4/5`: merge after minor polish.
-- `3/5`: fix findings and re-review.
-- `0-2/5`: blocked.
-
-## Greptile strictness policy
-
-- Strictness 1: security-critical or fresh-calibration scopes.
-- Strictness 2: default baseline for `main`/production-targeted changes.
-- Strictness 3: stable, non-critical internal infrastructure.
-
-## Greptile training and feedback loop
-
-- Use `@greptileai` on draft PRs or when settings/context changed and a forced re-review is needed.
-- Use targeted prompts for scoped checks (for example: `@greptileai check for memory leaks`).
-- React to comments with 👍 / 👎 and include a short rationale with 👎.
-- Treat three ignored comments on the same pattern as a calibration prompt.
-
-
 ## Recommended security scanner baseline
 
 For repositories that use Harness, recommend installing these scanners as project prerequisites:
@@ -195,9 +137,7 @@ Recommended policy:
 
 Each PR must include:
 
-- Greptile review artifact (URL, report, or comment reference).
 - Codex review artifact (URL, report, or comment reference).
-- Greptile confidence score for the PR.
 - Confirmation that reviewer agent is independent from coding agent.
 
 If a required review artifact is missing, block merge until it is added or explicitly waived by repository policy.
