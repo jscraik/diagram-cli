@@ -193,3 +193,7 @@ Configure GitHub branch protection (or rulesets) on `main`:
 ## Link Policy
 
 No third-party directory, marketplace, mirror, sponsorship, or promotional links without maintainer approval.
+
+## Review guidance
+
+When changing policy, check the harness contract, contributor guide, README, PR template and workflows for consistency. Include tests and validation evidence for policy, workflow and gate changes. Treat any reduction in required checks or reviews as high risk.
